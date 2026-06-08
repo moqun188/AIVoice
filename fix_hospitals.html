@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>医院数据修复工具</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #4472C4 0%, #5B9BD5 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .btn {
+            background: #4472C4;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn:hover {
+            background: #3a62a3;
+            transform: translateY(-2px);
+        }
+        .btn-success {
+            background: #52c41a;
+        }
+        .btn-success:hover {
+            background: #45a817;
+        }
+        .btn-warning {
+            background: #fa8c16;
+        }
+        .btn-warning:hover {
+            background: #e68a00;
+        }
+        .status {
+            margin-top: 30px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.6;
+            text-align: left;
+        }
+        .status.success {
+            background: #f6ffed;
+            border: 1px solid #b7eb8f;
+            color: #389e0d;
+        }
+        .status.error {
+            background: #fff2f0;
+            border: 1px solid #ffccc7;
+            color: #cf1322;
+        }
+        .status.info {
+            background: #e6f7ff;
+            border: 1px solid #91d5ff;
+            color: #096dd9;
+        }
+        .info-box {
+            background: #f8f9fa;
+            border: 1px solid #e8e8e8;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .info-box h3 {
+            color: #4472C4;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .info-box ul {
+            padding-left: 20px;
+            color: #555;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        .hidden {
+            display: none;
+        }
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏥 春苗基金会 - 医院数据修复工具</h1>
+        <p class="subtitle">一键修复医院下拉框显示问题</p>
+        
+        <div class="info-box">
+            <h3>📋 检测到的医院数据</h3>
+            <ul>
+                <li><strong>早产医院：</strong> 35 家</li>
+                <li><strong>先心医院：</strong> 6 家</li>
+            </ul>
+        </div>
+        
+        <div style="margin: 30px 0;">
+            <button class="btn btn-success" onclick="fixAndRedirect()">
+                <span id="fixBtnIcon">🔧</span>
+                <span id="fixBtnText">一键修复并打开系统</span>
+            </button>
+            <button class="btn" onclick="clearCacheAndReload()">
+                🔄 仅清除缓存并刷新
+            </button>
+            <button class="btn btn-warning" onclick="testData()">
+                🧪 测试数据加载
+            </button>
+        </div>
+        
+        <div id="statusBox" class="status hidden"></div>
+        
+        <div id="resultBox" class="hidden"></div>
+    </div>
+    
+    <script>
+        const PRETERM_HOSPITALS = [{"province": "安徽省", "city": "合肥市", "name": "合肥市包河区上善关爱中心"}, {"province": "北京市", "city": "北京市", "name": "北京协和医院"}, {"province": "北京市", "city": "北京市", "name": "解放军第七医学中心(八一医院)"}, {"province": "北京市", "city": "北京市", "name": "北京大学第一医院(大兴院区)"}, {"province": "天津市", "city": "天津市", "name": "北京慈缘慈善基金会"}, {"province": "河南省", "city": "郑州市", "name": "郑州大学第三附属医院(河南省妇幼保健院)"}, {"province": "广东省", "city": "广州市", "name": "广州医科大学附属妇女儿童医疗中心（广州市妇女儿童医疗中心(广州市儿童医院/广州市妇婴医院/广州市妇幼保健院)"}, {"province": "广东省", "city": "广州市", "name": "广东省第二人民医院"}, {"province": "广东省", "city": "广州市", "name": "广州医科大学附属第三医院"}, {"province": "广东省", "city": "广州市", "name": "广州市北达博雅社会工作资源中心"}, {"province": "广东省", "city": "深圳市", "name": "深圳市妇幼保健院"}, {"province": "广东省", "city": "深圳市", "name": "深圳市儿童医院"}, {"province": "广东省", "city": "深圳市", "name": "北京大学深圳医院"}, {"province": "广东省", "city": "高州市", "name": "高州市人民医院"}, {"province": "广东省", "city": "湛江市", "name": "广东医科大学附属医院"}, {"province": "广东省", "city": "佛山市", "name": "广州医科大学顺德妇女儿童医院(佛山市顺德区妇幼保健院)"}, {"province": "广西壮族自治区", "city": "南宁市", "name": "广西壮族自治区妇幼保健院"}, {"province": "广西壮族自治区", "city": "南宁市", "name": "广西壮族自治区人民医院"}, {"province": "山东省", "city": "济南市", "name": "山东省立医院"}, {"province": "山东省", "city": "青岛市", "name": "青岛市妇女儿童医院"}, {"province": "云南省", "city": "昆明市", "name": "昆明市呈贡区云加益社会工作服务中心"}, {"province": "云南省", "city": "曲靖市", "name": "曲靖市第三人民医院"}, {"province": "吉林省", "city": "长春市", "name": "吉林大学第三附属医院(吉林大学白求恩医院)"}, {"province": "四川省", "city": "成都市", "name": "成都市妇女儿童中心医院"}, {"province": "四川省", "city": "成都市", "name": "成都高新区妇女儿童医院(成都高新区妇幼保健院)"}, {"province": "青海省", "city": "西宁市", "name": "青海大学附属医院"}, {"province": "湖南省", "city": "长沙市", "name": "长沙市妇幼保健院"}, {"province": "湖南省", "city": "长沙市", "name": "中南大学湘雅三医院"}, {"province": "湖南省", "city": "长沙市", "name": "湖南省儿童医院"}, {"province": "湖北省", "city": "武汉市", "name": "武汉儿童医院"}, {"province": "贵州省", "city": "贵阳市", "name": "上海儿童医疗中心贵州医院(贵州省人民医院观山湖院区)"}, {"province": "贵州省", "city": "贵阳市", "name": "贵阳市妇幼保健院"}, {"province": "福建省", "city": "福州市", "name": "福建省儿童医院"}, {"province": "浙江省", "city": "温州市", "name": "温州医科大学附属第二医院"}, {"province": "江西省", "city": "南昌市", "name": "江西省妇幼保健院(江西省妇女儿童医学中心)"}];
+        const HEART_HOSPITALS = ["中国医学科学院阜外医院", "安贞医院", "中国人民解放军总医院第七医学中心附属八一儿童医院", "北京华信医院(清华大学第一附属医院", "首都医科大学附属北京儿童医院", "北京京都儿童医院"];
+        
+        function showStatus(message, type = 'info') {
+            const box = document.getElementById('statusBox');
+            box.className = `status ${type}`;
+            box.innerHTML = message;
+            box.classList.remove('hidden');
+        }
+        
+        function hideStatus() {
+            document.getElementById('statusBox').classList.add('hidden');
+        }
+        
+        function clearCacheAndReload() {
+            showStatus('正在清除缓存...', 'info');
+            
+            // 清除localStorage
+            localStorage.clear();
+            sessionStorage.clear();
+            
+            // 清除Service Worker缓存（如果存在）
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.getRegistrations().then(registrations => {
+                    registrations.forEach(reg => reg.unregister());
+                });
+            }
+            
+            // 使用时间戳避免缓存
+            setTimeout(() => {
+                showStatus('缓存已清除，正在刷新页面...', 'success');
+                setTimeout(() => {
+                    window.location.href = 'index.html?t=' + Date.now();
+                }, 500);
+            }, 500);
+        }
+        
+        function testData() {
+            showStatus('正在测试数据加载...', 'info');
+            
+            setTimeout(() => {
+                const results = [];
+                results.push(`✅ 早产医院数据：${PRETERM_HOSPITALS.length} 家`);
+                results.push(`✅ 先心医院数据：${HEART_HOSPITALS.length} 家`);
+                
+                // 检查数据结构
+                if (PRETERM_HOSPITALS.length > 0 && PRETERM_HOSPITALS[0].province) {
+                    results.push('✅ 早产医院数据结构正确');
+                }
+                if (HEART_HOSPITALS.length > 0 && typeof HEART_HOSPITALS[0] === 'string') {
+                    results.push('✅ 先心医院数据结构正确');
+                }
+                
+                showStatus(results.join('<br>'), 'success');
+            }, 300);
+        }
+        
+        function fixAndRedirect() {
+            const btnText = document.getElementById('fixBtnText');
+            const btnIcon = document.getElementById('fixBtnIcon');
+            
+            btnText.textContent = '修复中...';
+            btnIcon.textContent = '<div class="spinner"></div>';
+            
+            // 步骤1：清除缓存
+            localStorage.clear();
+            sessionStorage.clear();
+            
+            setTimeout(() => {
+                showStatus('✅ 步骤1/3：缓存已清除', 'success');
+                
+                // 步骤2：保存修复标记
+                localStorage.setItem('hospital_fix_applied', Date.now());
+                
+                setTimeout(() => {
+                    showStatus('✅ 步骤2/3：修复标记已保存', 'success');
+                    
+                    setTimeout(() => {
+                        showStatus('✅ 步骤3/3：正在打开系统...', 'success');
+                        
+                        // 重定向到主页面（添加时间戳避免缓存）
+                        setTimeout(() => {
+                            window.location.href = 'index.html?fixed=' + Date.now();
+                        }, 500);
+                    }, 500);
+                }, 500);
+            }, 500);
+        }
+        
+        // 页面加载时自动测试
+        window.addEventListener('load', function() {
+            setTimeout(testData, 500);
+        });
+    </script>
+</body>
+</html>

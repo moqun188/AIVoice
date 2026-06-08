@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>春苗基金会 - 初筛电话引导</title>
+    <link rel="icon" href="data:,">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blue: #2f6fb3;
+            --blue-dark: #1f4f84;
+            --green: #2f8f68;
+            --amber: #c77a12;
+            --red: #bf3a30;
+            --ink: #1f2933;
+            --muted: #667085;
+            --line: #d9e2ec;
+            --soft: #f5f8fb;
+            --white: #ffffff;
+            --shadow: 0 10px 24px rgba(31, 41, 51, 0.08);
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+            background: #eef3f8;
+            color: var(--ink);
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        .app {
+            min-height: 100vh;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+        }
+
+        .topbar {
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 24px;
+            background: var(--blue-dark);
+            color: var(--white);
+            box-shadow: 0 2px 10px rgba(31, 41, 51, 0.18);
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 19px;
+            line-height: 1.25;
+            font-weight: 700;
+        }
+
+        .brand span {
+            color: #d8e8f6;
+            font-size: 12px;
+        }
+
+        .top-actions,
+        .footer-actions,
+        .step-actions,
+        .segmented,
+        .quick-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            min-height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            padding: 7px 12px;
+            background: var(--white);
+            color: var(--ink);
+            cursor: pointer;
+            text-decoration: none;
+            transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+        }
+
+        .btn:hover {
+            border-color: #9fb6cd;
+        }
+
+        .btn.primary {
+            background: var(--blue);
+            color: var(--white);
+        }
+
+        .btn.primary:hover {
+            background: #27639f;
+        }
+
+        .btn.success {
+            background: var(--green);
+            color: var(--white);
+        }
+
+        .btn.danger {
+            background: var(--red);
+            color: var(--white);
+        }
+
+        .btn.ghost {
+            background: transparent;
+            color: var(--white);
+            border-color: rgba(255, 255, 255, 0.34);
+        }
+
+        .btn.small {
+            min-height: 30px;
+            padding: 5px 9px;
+            font-size: 12px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 290px minmax(430px, 1fr) 390px;
+            gap: 16px;
+            padding: 16px;
+            min-height: 0;
+        }
+
+        .panel {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--line);
+            background: #fbfdff;
+        }
+
+        .panel-header h2 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .panel-body {
+            padding: 16px;
+            overflow: auto;
+        }
+
+        .flow-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .flow-step {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 32px 1fr auto;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid var(--line);
+            border-left-width: 4px;
+            border-left-color: #b8c7d6;
+            background: var(--white);
+            border-radius: 8px;
+            padding: 10px;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .flow-step:hover {
+            border-color: #9fb6cd;
+        }
+
+        .flow-step.active {
+            border-color: var(--blue);
+            border-left-color: var(--blue);
+            background: #eef6ff;
+        }
+
+        .flow-step.done {
+            border-left-color: var(--green);
+        }
+
+        .flow-index {
+            width: 28px;
+            height: 28px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #e9eff6;
+            color: var(--blue-dark);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .flow-step.active .flow-index {
+            background: var(--blue);
+            color: var(--white);
+        }
+
+        .flow-title {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .flow-subtitle {
+            display: block;
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.35;
+        }
+
+        .flow-status {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .progress-box {
+            margin-top: 14px;
+            padding: 12px;
+            background: var(--soft);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+        }
+
+        .progress-track {
+            height: 8px;
+            background: #d9e2ec;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0;
+            background: var(--green);
+            transition: width 0.2s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .current-card {
+            display: grid;
+            gap: 14px;
+        }
+
+        .stage-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .stage-kicker {
+            color: var(--blue);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .stage-title {
+            margin: 4px 0 0;
+            font-size: 24px;
+            line-height: 1.25;
+            font-weight: 800;
+            letter-spacing: 0;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+            border-radius: 999px;
+            padding: 3px 9px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .badge.blue {
+            background: #e2f0ff;
+            color: var(--blue-dark);
+        }
+
+        .badge.green {
+            background: #e0f4ea;
+            color: #176848;
+        }
+
+        .badge.amber {
+            background: #fff1d6;
+            color: #8a4d00;
+        }
+
+        .badge.red {
+            background: #ffe5e2;
+            color: #8d241d;
+        }
+
+        .script-card,
+        .note-card,
+        .decision-card,
+        .info-card {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--white);
+        }
+
+        .script-card {
+            border-left: 5px solid var(--blue);
+            background: #fbfdff;
+        }
+
+        .script-card h3,
+        .note-card h3,
+        .decision-card h3,
+        .info-card h3 {
+            margin: 0;
+            padding: 12px 14px 0;
+            font-size: 14px;
+        }
+
+        .script-text {
+            margin: 0;
+            padding: 10px 14px 14px;
+            font-size: 20px;
+            line-height: 1.65;
+            font-weight: 700;
+            color: #17212b;
+            white-space: pre-line;
+        }
+
+        .tips,
+        .info-list {
+            margin: 0;
+            padding: 10px 14px 14px 32px;
+            color: #344054;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .decision-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            padding: 12px 14px 14px;
+        }
+
+        .decision-btn {
+            min-height: 44px;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            background: #f8fafc;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .decision-btn:hover {
+            border-color: #9fb6cd;
+            background: #eef6ff;
+        }
+
+        .decision-btn.pass {
+            color: #176848;
+        }
+
+        .decision-btn.stop {
+            color: #8d241d;
+        }
+
+        .decision-btn.warn {
+            color: #8a4d00;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            color: #52616f;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            min-height: 38px;
+            border: 1px solid #cdd7e2;
+            border-radius: 6px;
+            padding: 8px 10px;
+            background: var(--white);
+            color: var(--ink);
+        }
+
+        .field textarea {
+            min-height: 78px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            outline: 2px solid rgba(47, 111, 179, 0.18);
+            border-color: var(--blue);
+        }
+
+        .segmented {
+            padding: 4px;
+            background: #e9eff6;
+            border-radius: 7px;
+        }
+
+        .segment {
+            min-height: 30px;
+            border: 0;
+            border-radius: 5px;
+            padding: 5px 9px;
+            background: transparent;
+            color: #52616f;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .segment.active {
+            background: var(--white);
+            color: var(--blue-dark);
+            box-shadow: 0 1px 4px rgba(31, 41, 51, 0.12);
+        }
+
+        .info-card {
+            margin-bottom: 12px;
+            background: var(--soft);
+        }
+
+        .result-box {
+            display: none;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            line-height: 1.55;
+            font-size: 14px;
+        }
+
+        .result-box.show {
+            display: block;
+        }
+
+        .result-box.pass {
+            border-color: #9ed6be;
+            background: #ecf8f2;
+            color: #176848;
+        }
+
+        .result-box.stop {
+            border-color: #f1aaa4;
+            background: #fff0ee;
+            color: #8d241d;
+        }
+
+        .result-box.warn {
+            border-color: #efcb85;
+            background: #fff8e9;
+            color: #7a4c09;
+        }
+
+        .footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 58px;
+            padding: 10px 16px;
+            background: var(--white);
+            border-top: 1px solid var(--line);
+        }
+
+        .footer-info {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .toast {
+            position: fixed;
+            right: 16px;
+            bottom: 72px;
+            max-width: 320px;
+            border-radius: 8px;
+            padding: 11px 14px;
+            color: var(--white);
+            background: var(--green);
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateY(12px);
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 20;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 1160px) {
+            .layout {
+                grid-template-columns: 250px minmax(360px, 1fr);
+            }
+
+            .right-panel {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .topbar,
+            .footer {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .layout {
+                grid-template-columns: 1fr;
+                padding: 10px;
+            }
+
+            .panel-body {
+                padding: 12px;
+            }
+
+            .form-grid,
+            .decision-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stage-line {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .script-text {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <header class="topbar">
+            <div class="brand">
+                <h1>春苗基金会初筛电话引导</h1>
+                <span>用于排队家庭初筛：确认住院、医保、费用、出院时间和是否需要社工介入</span>
+            </div>
+            <div class="top-actions">
+                <a class="btn ghost" href="index.html">热线登记页</a>
+                <button class="btn ghost" type="button" id="copyScriptBtn">复制当前话术</button>
+                <button class="btn ghost" type="button" id="saveBtn">保存初筛</button>
+                <button class="btn ghost" type="button" id="exportBtn">导出 CSV</button>
+            </div>
+        </header>
+
+        <main class="layout">
+            <aside class="panel">
+                <div class="panel-header">
+                    <h2>初筛流程</h2>
+                    <span class="badge blue" id="currentStepBadge">1 / 8</span>
+                </div>
+                <div class="panel-body">
+                    <div class="flow-list" id="flowList"></div>
+                    <div class="progress-box">
+                        <div class="progress-track">
+                            <div class="progress-bar" id="progressBar"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span id="progressCount">已完成 0 项</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>当前话术</h2>
+                    <div class="step-actions">
+                        <button class="btn small" type="button" id="prevBtn">上一步</button>
+                        <button class="btn small primary" type="button" id="nextBtn">下一步</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="current-card">
+                        <div class="stage-line">
+                            <div>
+                                <div class="stage-kicker" id="stageKicker">主要沟通内容</div>
+                                <h2 class="stage-title" id="stageTitle">自我介绍</h2>
+                            </div>
+                            <span class="badge amber" id="stageBadge">确认身份</span>
+                        </div>
+
+                        <article class="script-card">
+                            <h3>社工话术</h3>
+                            <p class="script-text" id="scriptText"></p>
+                        </article>
+
+                        <article class="note-card">
+                            <h3>处理提示</h3>
+                            <ul class="tips" id="tipsList"></ul>
+                        </article>
+
+                        <article class="decision-card">
+                            <h3>本步处理</h3>
+                            <div class="decision-grid" id="decisionGrid"></div>
+                        </article>
+
+                        <div class="quick-actions">
+                            <button class="btn success" type="button" id="doneBtn">标记本步完成</button>
+                            <button class="btn danger" type="button" id="closeBtn">热线结案</button>
+                        </div>
+
+                        <div class="result-box" id="resultBox"></div>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="panel right-panel">
+                <div class="panel-header">
+                    <h2>初筛记录</h2>
+                    <div class="segmented" role="tablist" aria-label="信息视图">
+                        <button class="segment active" type="button" data-view="form">表单</button>
+                        <button class="segment" type="button" data-view="rules">判断</button>
+                        <button class="segment" type="button" data-view="notes">注意</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div id="formView">
+                        <form class="form-grid" id="screeningForm">
+                            <div class="field">
+                                <label for="callTime">初筛时间</label>
+                                <input id="callTime" name="callTime" readonly>
+                            </div>
+                            <div class="field">
+                                <label for="screeningWorker">初筛社工</label>
+                                <input id="screeningWorker" name="screeningWorker" placeholder="填写社工姓名">
+                            </div>
+                            <div class="field">
+                                <label for="childName">患儿姓名</label>
+                                <input id="childName" name="childName" placeholder="用于话术称呼">
+                            </div>
+                            <div class="field">
+                                <label for="callerRelation">来电人/接电人</label>
+                                <select id="callerRelation" name="callerRelation">
+                                    <option value="">请选择</option>
+                                    <option value="爸爸">爸爸</option>
+                                    <option value="妈妈">妈妈</option>
+                                    <option value="其他家属">其他家属</option>
+                                    <option value="非家长">非家长</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="phone">主联系电话</label>
+                                <input id="phone" name="phone" placeholder="主号码">
+                            </div>
+                            <div class="field">
+                                <label for="backupPhone">备用电话</label>
+                                <input id="backupPhone" name="backupPhone" placeholder="第二个电话">
+                            </div>
+                            <div class="field">
+                                <label for="canAddWechat">手机号可加微信</label>
+                                <select id="canAddWechat" name="canAddWechat">
+                                    <option value="">未确认</option>
+                                    <option value="可以">可以</option>
+                                    <option value="不可以">不可以</option>
+                                    <option value="需换号添加">需换号添加</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="currentStatus">当前治疗状态</label>
+                                <select id="currentStatus" name="currentStatus">
+                                    <option value="">请选择</option>
+                                    <option value="仍在住院">仍在住院</option>
+                                    <option value="已出院">已出院</option>
+                                    <option value="化作天使">化作天使</option>
+                                    <option value="其他特殊情况">其他特殊情况</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="currentHospital">当前医院</label>
+                                <input id="currentHospital" name="currentHospital" placeholder="当前住院医院">
+                            </div>
+                            <div class="field">
+                                <label for="transferHospital">转院情况</label>
+                                <input id="transferHospital" name="transferHospital" placeholder="无/转至某医院">
+                            </div>
+                            <div class="field">
+                                <label for="hospitalizedDays">已住院天数</label>
+                                <input id="hospitalizedDays" name="hospitalizedDays" type="number" min="0" placeholder="例如 20">
+                            </div>
+                            <div class="field">
+                                <label for="needMoreDays">预计还需住院天数</label>
+                                <input id="needMoreDays" name="needMoreDays" type="number" min="0" placeholder="例如 30">
+                            </div>
+                            <div class="field">
+                                <label for="conditionStability">目前病情</label>
+                                <select id="conditionStability" name="conditionStability">
+                                    <option value="">请选择</option>
+                                    <option value="不稳定">不稳定</option>
+                                    <option value="相对稳定">相对稳定</option>
+                                    <option value="准备出院">准备出院</option>
+                                    <option value="不清楚">家长不清楚</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="expectedDischarge">大致出院时间</label>
+                                <input id="expectedDischarge" name="expectedDischarge" placeholder="如 2周内/1个月后/不清楚">
+                            </div>
+                            <div class="field">
+                                <label for="birthDate">出生日期</label>
+                                <input id="birthDate" name="birthDate" type="date">
+                            </div>
+                            <div class="field">
+                                <label for="gestation">孕周</label>
+                                <input id="gestation" name="gestation" placeholder="如 30+3">
+                            </div>
+                            <div class="field">
+                                <label for="insuranceStatus">医保状态</label>
+                                <select id="insuranceStatus" name="insuranceStatus">
+                                    <option value="">请选择</option>
+                                    <option value="已办理">已办理</option>
+                                    <option value="未办理">未办理</option>
+                                    <option value="不清楚">不清楚</option>
+                                    <option value="热线登记时不清楚，现在已确认">热线登记时不清楚，现在已确认</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="reimbursementMethod">报销方式</label>
+                                <select id="reimbursementMethod" name="reimbursementMethod">
+                                    <option value="">请选择</option>
+                                    <option value="出院直接结算">出院直接结算</option>
+                                    <option value="出院后报销">出院后报销</option>
+                                    <option value="自费">自费</option>
+                                    <option value="不清楚">不清楚</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="reimbursementRate">报销比例(%)</label>
+                                <input id="reimbursementRate" name="reimbursementRate" type="number" min="0" max="100" placeholder="例如 60">
+                            </div>
+                            <div class="field">
+                                <label for="totalCost">已花费</label>
+                                <input id="totalCost" name="totalCost" placeholder="总花费">
+                            </div>
+                            <div class="field">
+                                <label for="paidCost">已交费用</label>
+                                <input id="paidCost" name="paidCost" placeholder="已交多少钱">
+                            </div>
+                            <div class="field">
+                                <label for="arrears">欠费</label>
+                                <input id="arrears" name="arrears" placeholder="欠费多少">
+                            </div>
+                            <div class="field">
+                                <label for="parentingGuidance">是否需要养育指导</label>
+                                <select id="parentingGuidance" name="parentingGuidance">
+                                    <option value="">未确认</option>
+                                    <option value="需要">需要</option>
+                                    <option value="不需要">不需要</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="wantsSocialWork">要求社工接案介入</label>
+                                <select id="wantsSocialWork" name="wantsSocialWork">
+                                    <option value="">未确认</option>
+                                    <option value="是">是</option>
+                                    <option value="否">否</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="screeningDecision">初筛结论</label>
+                                <select id="screeningDecision" name="screeningDecision">
+                                    <option value="">未判断</option>
+                                    <option value="建议社工接案">建议社工接案</option>
+                                    <option value="继续排队待接案">继续排队待接案</option>
+                                    <option value="近期出院可能来不及">近期出院可能来不及</option>
+                                    <option value="报销较高资金缺口小">报销较高资金缺口小</option>
+                                    <option value="热线结案">热线结案</option>
+                                    <option value="需备注家长坚持排队">需备注家长坚持排队</option>
+                                </select>
+                            </div>
+                            <div class="field full">
+                                <label for="conditionNotes">病情和沟通记录</label>
+                                <textarea id="conditionNotes" name="conditionNotes" placeholder="记录目前病情、出院时间、医保变化、家长态度等"></textarea>
+                            </div>
+                            <div class="field full">
+                                <label for="remarks">备注</label>
+                                <textarea id="remarks" name="remarks" placeholder="无法拒绝但需要备注、电话错误、家长坚持排队等信息"></textarea>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div id="rulesView" class="hidden">
+                        <article class="info-card">
+                            <h3>自动评估参考</h3>
+                            <ul class="info-list">
+                                <li>患儿已出院：无法提供资金方面帮助，可询问是否需要养育指导。</li>
+                                <li>患儿化作天使：热线直接结案处理。</li>
+                                <li>近 2-3 个星期内可能出院：提示可能时间上来不及，排不到。</li>
+                                <li>医保报销比例在 60% 及以上：提示后续即使接案，也可能无法提供资金帮助。</li>
+                            </ul>
+                        </article>
+                        <article class="info-card">
+                            <h3>接案条件</h3>
+                            <ul class="info-list">
+                                <li>住院时间不足 1 个月。</li>
+                                <li>预计还需要再住 1 个月及以上。</li>
+                                <li>目前病情不稳定。</li>
+                                <li>报销方式为出院后报销或自费。</li>
+                                <li>家长要求社工接案介入。</li>
+                            </ul>
+                        </article>
+                    </div>
+
+                    <div id="notesView" class="hidden">
+                        <article class="info-card">
+                            <h3>不固定但可使用的话术</h3>
+                            <ul class="info-list">
+                                <li>目前还没有社工接案，所以没有办法和您确认是否可以接案以及是否可以在资金方面帮助到您，这些都是未知的，不能给到您一个准确的回复。</li>
+                                <li>申请基金会不代表一定可以得到救助资金。工作流程一般是：社工接案、收集资料、开展工作。</li>
+                            </ul>
+                        </article>
+                        <article class="info-card">
+                            <h3>注意事项</h3>
+                            <ul class="info-list">
+                                <li>热线中话语要严谨，不要和家长说过多资金方面的问题。</li>
+                                <li>医保情况一直不清楚时，让家长询问当地社保局，提前了解报销比例及报销方式。</li>
+                                <li>遇到想拒绝但无法拒绝的家长，在热线表备注必要信息，方便后续社工了解最新情况和家长态度。</li>
+                            </ul>
+                        </article>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-info" id="footerInfo">当前状态：未保存</div>
+            <div class="footer-actions">
+                <button class="btn" type="button" id="assessBtn">自动评估</button>
+                <button class="btn" type="button" id="resetBtn">新初筛</button>
+            </div>
+        </footer>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const steps = [
+            {
+                stage: "主要沟通内容",
+                title: "自我介绍",
+                badge: "确认身份",
+                script: "您好，我是北京春苗慈善基金会的社工。请问您是{childName}的家长吗？",
+                tips: [
+                    "如果是家长，继续了解治疗情况。",
+                    "如果不是家长，先结束通话，并核对两个联系电话是否登记错误。",
+                    "所留两个电话都不对时，及时翻找纸质版热线记录，查看手机号是否有误。"
+                ],
+                decisions: [
+                    { label: "是家长，继续", action: "next", type: "pass" },
+                    { label: "不是家长", action: "notParent", type: "stop" }
+                ]
+            },
+            {
+                stage: "主要沟通内容",
+                title: "了解治疗情况",
+                badge: "住院状态",
+                script: "患儿现在是否还在医院住院？",
+                tips: [
+                    "仍在住院：继续确认是否转院，转至哪个医院。",
+                    "已出院：告知患儿出院后无法提供资金方面帮助，再询问是否需要养育指导。",
+                    "化作天使：告知会直接在热线上做结案处理。",
+                    "已出院或化作天使但仍有资金需求：澄清服务条件，建议咨询医生及当地政府。"
+                ],
+                decisions: [
+                    { label: "仍在住院", action: "inHospital", type: "pass" },
+                    { label: "已出院", action: "discharged", type: "warn" },
+                    { label: "化作天使", action: "angel", type: "stop" },
+                    { label: "特殊资金诉求", action: "specialFunding", type: "warn" }
+                ]
+            },
+            {
+                stage: "主要沟通内容",
+                title: "病情和出院时间",
+                badge: "最新情况",
+                script: "患儿现在的病情情况怎么样？您这边了解孩子大致的出院时间吗？",
+                tips: [
+                    "可依据热线登记时的内容询问目前病情变化。",
+                    "重点记录目前是否稳定、医生是否提到预计出院时间。",
+                    "近期可能出院时，后续评估需要提示可能排不到。"
+                ],
+                decisions: [
+                    { label: "已记录病情", action: "next", type: "pass" },
+                    { label: "近期可能出院", action: "nearDischarge", type: "warn" }
+                ]
+            },
+            {
+                stage: "主要沟通内容",
+                title: "医保报销情况",
+                badge: "报销比例",
+                script: "患儿现在的医保报销情况清楚吗？报销比例和报销方式现在确认了吗？",
+                tips: [
+                    "热线登记时不清楚、未办理的，询问现在是否已清楚或已办理。",
+                    "如果依旧不知道，告知家长可以询问当地社保局。",
+                    "后续如有社工接案，也会询问报销比例及报销方式。"
+                ],
+                decisions: [
+                    { label: "已确认医保", action: "next", type: "pass" },
+                    { label: "仍不清楚", action: "insuranceUnknown", type: "warn" }
+                ]
+            },
+            {
+                stage: "主要沟通内容",
+                title: "确认出生信息",
+                badge: "避免错登",
+                script: "我这边再和您确认一下，患儿出生日期和出生孕周分别是多少？",
+                tips: [
+                    "再次确认出生日期及孕周，避免热线登记错误影响评估过程。",
+                    "孕周建议按出生证明记录。"
+                ],
+                decisions: [
+                    { label: "已确认", action: "next", type: "pass" }
+                ]
+            },
+            {
+                stage: "主要沟通内容",
+                title: "花费情况",
+                badge: "资金缺口",
+                script: "患儿现在的花费情况怎么样？目前总共花了多少、交了多少、欠费多少？",
+                tips: [
+                    "记录总花费、已交费用、欠费。",
+                    "结合医保报销方式和比例，判断是否可能仍有资金缺口。",
+                    "不要在热线上承诺资金帮助。"
+                ],
+                decisions: [
+                    { label: "已记录费用", action: "next", type: "pass" }
+                ]
+            },
+            {
+                stage: "主要沟通内容",
+                title: "初步评估",
+                badge: "是否继续排队",
+                script: "我这边会根据医保报销情况、花费情况和目前病情情况，先做一个初步评估，看是否还需要继续排队等待社工接案。",
+                tips: [
+                    "近 2-3 个星期内可能出院：提示可能时间上来不及，排不到。",
+                    "报销比例在 60% 及以上且报销后几乎无缺口：提示即使后续接案，也可能无法资金帮助。",
+                    "如果家长坚持排队，在热线登记表内备注。"
+                ],
+                decisions: [
+                    { label: "自动评估", action: "assess", type: "pass" },
+                    { label: "近期出院", action: "nearDischarge", type: "warn" },
+                    { label: "报销较高", action: "highInsurance", type: "warn" },
+                    { label: "家长坚持排队", action: "insistQueue", type: "warn" }
+                ]
+            },
+            {
+                stage: "主要沟通内容",
+                title: "接案或结案告知",
+                badge: "收尾",
+                script: "如果后续有社工接案，会有社工添加您的微信，后续有什么问题都可以直接和接案社工联系。",
+                tips: [
+                    "真实需要社工介入且有资金缺口的家庭，确认家长手机号是否可以添加微信。",
+                    "不符合或可能来不及的家庭，询问是否需要养育指导。",
+                    "热线结案前询问家长还有什么需要我们提供的帮助。"
+                ],
+                decisions: [
+                    { label: "建议社工接案", action: "acceptCase", type: "pass" },
+                    { label: "养育指导", action: "parenting", type: "warn" },
+                    { label: "热线结案", action: "closeCase", type: "stop" }
+                ]
+            }
+        ];
+
+        const completedSteps = new Set();
+        let currentStep = 0;
+        let lastSavedAt = "";
+
+        const elements = {
+            flowList: document.getElementById("flowList"),
+            currentStepBadge: document.getElementById("currentStepBadge"),
+            progressBar: document.getElementById("progressBar"),
+            progressCount: document.getElementById("progressCount"),
+            progressPercent: document.getElementById("progressPercent"),
+            stageKicker: document.getElementById("stageKicker"),
+            stageTitle: document.getElementById("stageTitle"),
+            stageBadge: document.getElementById("stageBadge"),
+            scriptText: document.getElementById("scriptText"),
+            tipsList: document.getElementById("tipsList"),
+            decisionGrid: document.getElementById("decisionGrid"),
+            resultBox: document.getElementById("resultBox"),
+            footerInfo: document.getElementById("footerInfo"),
+            callTime: document.getElementById("callTime"),
+            form: document.getElementById("screeningForm"),
+            formView: document.getElementById("formView"),
+            rulesView: document.getElementById("rulesView"),
+            notesView: document.getElementById("notesView"),
+            toast: document.getElementById("toast")
+        };
+
+        function init() {
+            elements.callTime.value = formatDateTime(new Date());
+            renderFlow();
+            renderStep();
+            bindEvents();
+            loadDraft();
+            updateFooter();
+        }
+
+        function bindEvents() {
+            document.getElementById("prevBtn").addEventListener("click", () => goToStep(currentStep - 1));
+            document.getElementById("nextBtn").addEventListener("click", () => {
+                markDone(currentStep);
+                goToStep(currentStep + 1);
+            });
+            document.getElementById("doneBtn").addEventListener("click", () => {
+                markDone(currentStep);
+                showToast("已标记本步完成");
+            });
+            document.getElementById("closeBtn").addEventListener("click", closeCase);
+            document.getElementById("copyScriptBtn").addEventListener("click", copyCurrentScript);
+            document.getElementById("saveBtn").addEventListener("click", saveRecord);
+            document.getElementById("exportBtn").addEventListener("click", exportRecords);
+            document.getElementById("assessBtn").addEventListener("click", assessScreening);
+            document.getElementById("resetBtn").addEventListener("click", resetScreening);
+            document.getElementById("childName").addEventListener("input", renderStep);
+            elements.form.addEventListener("input", saveDraft);
+            elements.form.addEventListener("change", saveDraft);
+
+            document.querySelectorAll(".segment").forEach((button) => {
+                button.addEventListener("click", () => switchView(button.dataset.view));
+            });
+        }
+
+        function renderFlow() {
+            elements.flowList.innerHTML = "";
+            steps.forEach((step, index) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "flow-step";
+                button.addEventListener("click", () => goToStep(index));
+                button.innerHTML = `
+                    <span class="flow-index">${index + 1}</span>
+                    <span>
+                        <span class="flow-title">${step.title}</span>
+                        <span class="flow-subtitle">${step.stage}</span>
+                    </span>
+                    <span class="flow-status" data-step-status="${index}">待办</span>
+                `;
+                elements.flowList.appendChild(button);
+            });
+        }
+
+        function renderStep() {
+            const step = steps[currentStep];
+            elements.stageKicker.textContent = step.stage;
+            elements.stageTitle.textContent = step.title;
+            elements.stageBadge.textContent = step.badge;
+            elements.currentStepBadge.textContent = `${currentStep + 1} / ${steps.length}`;
+            elements.scriptText.textContent = formatScript(step.script);
+
+            elements.tipsList.innerHTML = "";
+            step.tips.forEach((tip) => {
+                const li = document.createElement("li");
+                li.textContent = tip;
+                elements.tipsList.appendChild(li);
+            });
+
+            elements.decisionGrid.innerHTML = "";
+            step.decisions.forEach((decision) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = `decision-btn ${decision.type || ""}`;
+                button.textContent = decision.label;
+                button.addEventListener("click", () => handleDecision(decision));
+                elements.decisionGrid.appendChild(button);
+            });
+
+            document.querySelectorAll(".flow-step").forEach((item, index) => {
+                item.classList.toggle("active", index === currentStep);
+                item.classList.toggle("done", completedSteps.has(index));
+                const status = item.querySelector("[data-step-status]");
+                status.textContent = completedSteps.has(index) ? "完成" : "待办";
+            });
+
+            document.getElementById("prevBtn").disabled = currentStep === 0;
+            document.getElementById("nextBtn").disabled = currentStep === steps.length - 1;
+            clearResult();
+            updateProgress();
+            updateFooter();
+        }
+
+        function handleDecision(decision) {
+            const actions = {
+                next: () => {
+                    markDone(currentStep);
+                    goToStep(currentStep + 1);
+                },
+                notParent: () => {
+                    setField("callerRelation", "非家长");
+                    setField("screeningDecision", "热线结案");
+                    appendRemark("接电人不是患儿家长，需核对两个联系电话；如两个电话均不对，翻找纸质版热线记录核查号码。");
+                    showResult("stop", "不好意思，打扰您了。请核对热线记录中的主号码和备用号码是否有误。");
+                },
+                inHospital: () => {
+                    setField("currentStatus", "仍在住院");
+                    markDone(currentStep);
+                    goToStep(currentStep + 1);
+                },
+                discharged: () => {
+                    setField("currentStatus", "已出院");
+                    setField("screeningDecision", "热线结案");
+                    showResult("warn", "患儿已出院，无法提供资金方面帮助。请询问家长是否需要养育指导；需要则确认手机号是否可以搜索到微信。");
+                },
+                angel: () => {
+                    setField("currentStatus", "化作天使");
+                    setField("screeningDecision", "热线结案");
+                    showResult("stop", "告知家长会直接在热线上做结案处理。");
+                },
+                specialFunding: () => {
+                    appendRemark("患儿已出院或化作天使后，家长仍表示有资金方面需求。");
+                    showResult("warn", "请澄清：患儿一旦出院就无法在资金方面帮助到您了，您可以询问医院医生以及当地政府，看看有没有可以帮助到您的。");
+                },
+                nearDischarge: () => {
+                    setField("screeningDecision", "近期出院可能来不及");
+                    showResult("warn", "告知家长可能时间上来不及，排不到了；再次澄清患儿一旦出院就无法提供资金方面帮助，并询问是否需要养育指导。");
+                },
+                insuranceUnknown: () => {
+                    showResult("warn", "可告知家长：您可以联系一下当地社保局，问一下医保报销情况；如果后续有社工接案，也会问到报销比例及报销方式，咱们可以提前了解一下。");
+                },
+                highInsurance: () => {
+                    setField("screeningDecision", "报销较高资金缺口小");
+                    showResult("warn", "告知家长即使后续有社工接案，可能也没有办法在资金方面提供帮助。可继续询问是否需要养育指导。");
+                },
+                insistQueue: () => {
+                    setField("screeningDecision", "需备注家长坚持排队");
+                    appendRemark("初筛中已说明可能来不及或资金缺口较小，家长仍坚持继续排队。");
+                    showResult("warn", "已标记需在热线登记表备注家长坚持排队及本次初筛必要信息。");
+                },
+                assess: assessScreening,
+                acceptCase: () => {
+                    setField("screeningDecision", "建议社工接案");
+                    showResult("pass", "确认家长手机号是否可以添加微信，并告知后续会有社工添加其微信，后续问题可直接与接案社工联系。");
+                },
+                parenting: () => {
+                    setField("parentingGuidance", "需要");
+                    showResult("warn", "确认手机号是否可以搜索到微信，告知家长后续会有社工添加家长微信，主要以线上沟通方式提供养育指导。");
+                },
+                closeCase
+            };
+            actions[decision.action]();
+            saveDraft();
+        }
+
+        function assessScreening() {
+            const status = getField("currentStatus");
+            const needMoreDays = Number(getField("needMoreDays"));
+            const hospitalizedDays = Number(getField("hospitalizedDays"));
+            const condition = getField("conditionStability");
+            const method = getField("reimbursementMethod");
+            const rate = Number(getField("reimbursementRate"));
+            const wantsSocialWork = getField("wantsSocialWork");
+            const expectedDischarge = getField("expectedDischarge");
+            const nearDischarge = needMoreDays > 0 && needMoreDays <= 21 || /([一两]?周|2周|3周|两周|三周|近期|马上|很快|准备出院)/.test(expectedDischarge);
+            const highInsurance = rate >= 60;
+            const canAccept = status === "仍在住院"
+                && hospitalizedDays > 0
+                && hospitalizedDays < 30
+                && needMoreDays >= 30
+                && condition === "不稳定"
+                && (method === "出院后报销" || method === "自费")
+                && wantsSocialWork === "是";
+
+            if (status === "已出院") {
+                setField("screeningDecision", "热线结案");
+                showResult("stop", "患儿已出院，无法提供资金方面帮助。请询问是否需要养育指导。");
+                return;
+            }
+
+            if (status === "化作天使") {
+                setField("screeningDecision", "热线结案");
+                showResult("stop", "患儿化作天使，建议热线结案处理。");
+                return;
+            }
+
+            if (nearDischarge) {
+                setField("screeningDecision", "近期出院可能来不及");
+                showResult("warn", "初步判断近期可能出院，时间上可能来不及排到。若家长坚持排队，请在备注中记录。");
+                return;
+            }
+
+            if (highInsurance) {
+                setField("screeningDecision", "报销较高资金缺口小");
+                showResult("warn", "医保报销比例较高，报销后可能资金缺口较小。需谨慎说明：即使后续接案，也可能无法提供资金方面帮助。");
+                return;
+            }
+
+            if (canAccept) {
+                setField("screeningDecision", "建议社工接案");
+                showResult("pass", "符合接案参考条件：住院不足 1 个月、预计还需住 1 个月及以上、病情不稳定、出院后报销或自费、家长要求社工介入。");
+                return;
+            }
+
+            setField("screeningDecision", "继续排队待接案");
+            showResult("warn", "当前信息未完全命中接案条件，也未触发明确结案条件。建议继续排队并在备注中记录本次初筛关键信息。");
+        }
+
+        function closeCase() {
+            setField("screeningDecision", "热线结案");
+            showResult("stop", "已标记热线结案。结案前可询问家长还有什么需要我们提供的帮助。");
+            saveDraft();
+        }
+
+        function goToStep(index) {
+            if (index < 0 || index >= steps.length) return;
+            currentStep = index;
+            renderStep();
+        }
+
+        function markDone(index) {
+            completedSteps.add(index);
+            updateProgress();
+            updateFooter();
+        }
+
+        function updateProgress() {
+            const done = completedSteps.size;
+            const percent = Math.round((done / steps.length) * 100);
+            elements.progressBar.style.width = `${percent}%`;
+            elements.progressCount.textContent = `已完成 ${done} 项`;
+            elements.progressPercent.textContent = `${percent}%`;
+        }
+
+        function showResult(type, message) {
+            elements.resultBox.className = `result-box show ${type}`;
+            elements.resultBox.textContent = message;
+        }
+
+        function clearResult() {
+            elements.resultBox.className = "result-box";
+            elements.resultBox.textContent = "";
+        }
+
+        function formatScript(script) {
+            const childName = getField("childName") || "xxx";
+            return script.replace(/\{childName\}/g, childName);
+        }
+
+        async function copyCurrentScript() {
+            const step = steps[currentStep];
+            const text = `【${step.stage}-${step.title}】\n${formatScript(step.script)}`;
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast("当前话术已复制");
+            } catch (error) {
+                showToast("浏览器不允许复制，请手动选择话术", "error");
+            }
+        }
+
+        function collectFormData() {
+            const data = {};
+            new FormData(elements.form).forEach((value, key) => {
+                data[key] = value;
+            });
+            data.currentStep = currentStep;
+            data.completedSteps = Array.from(completedSteps);
+            data.savedAt = lastSavedAt || "";
+            return data;
+        }
+
+        function fillForm(data) {
+            Object.entries(data).forEach(([key, value]) => {
+                const field = elements.form.elements[key];
+                if (field && typeof value === "string") {
+                    field.value = value;
+                }
+            });
+            if (Array.isArray(data.completedSteps)) {
+                completedSteps.clear();
+                data.completedSteps.forEach((item) => completedSteps.add(item));
+            }
+            if (Number.isInteger(data.currentStep)) {
+                currentStep = data.currentStep;
+            }
+            lastSavedAt = data.savedAt || "";
+            renderStep();
+        }
+
+        function saveDraft() {
+            const draft = collectFormData();
+            localStorage.setItem("chunmiaoScreeningDraft", JSON.stringify(draft));
+            updateFooter("草稿已自动保存");
+        }
+
+        function loadDraft() {
+            const raw = localStorage.getItem("chunmiaoScreeningDraft");
+            if (!raw) return;
+            try {
+                fillForm(JSON.parse(raw));
+            } catch (error) {
+                localStorage.removeItem("chunmiaoScreeningDraft");
+            }
+        }
+
+        function saveRecord() {
+            lastSavedAt = formatDateTime(new Date());
+            const record = collectFormData();
+            record.savedAt = lastSavedAt;
+            const records = JSON.parse(localStorage.getItem("chunmiaoScreeningRecords") || "[]");
+            records.push(record);
+            localStorage.setItem("chunmiaoScreeningRecords", JSON.stringify(records));
+            localStorage.setItem("chunmiaoScreeningDraft", JSON.stringify(record));
+            updateFooter("当前初筛已保存");
+            showToast("初筛记录已保存");
+        }
+
+        function exportRecords() {
+            const records = JSON.parse(localStorage.getItem("chunmiaoScreeningRecords") || "[]");
+            if (!records.length) {
+                showToast("暂无已保存记录", "error");
+                return;
+            }
+
+            const headers = [
+                "保存时间", "初筛时间", "初筛社工", "患儿姓名", "接电人", "主联系电话", "备用电话", "手机号可加微信",
+                "当前治疗状态", "当前医院", "转院情况", "已住院天数", "预计还需住院天数", "目前病情", "大致出院时间",
+                "出生日期", "孕周", "医保状态", "报销方式", "报销比例", "已花费", "已交费用", "欠费",
+                "是否需要养育指导", "要求社工接案介入", "初筛结论", "病情和沟通记录", "备注"
+            ];
+            const keys = [
+                "savedAt", "callTime", "screeningWorker", "childName", "callerRelation", "phone", "backupPhone", "canAddWechat",
+                "currentStatus", "currentHospital", "transferHospital", "hospitalizedDays", "needMoreDays", "conditionStability", "expectedDischarge",
+                "birthDate", "gestation", "insuranceStatus", "reimbursementMethod", "reimbursementRate", "totalCost", "paidCost", "arrears",
+                "parentingGuidance", "wantsSocialWork", "screeningDecision", "conditionNotes", "remarks"
+            ];
+            const rows = [headers, ...records.map((record) => keys.map((key) => record[key] || ""))];
+            const csv = "\ufeff" + rows.map((row) => row.map(escapeCsv).join(",")).join("\n");
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = `春苗初筛记录_${new Date().toISOString().slice(0, 10)}.csv`;
+            link.click();
+            URL.revokeObjectURL(url);
+            showToast("CSV 已导出");
+        }
+
+        function resetScreening() {
+            if (!confirm("确定开始新初筛？当前草稿会被清空，已保存记录不受影响。")) return;
+            elements.form.reset();
+            elements.callTime.value = formatDateTime(new Date());
+            completedSteps.clear();
+            currentStep = 0;
+            lastSavedAt = "";
+            localStorage.removeItem("chunmiaoScreeningDraft");
+            renderStep();
+            updateFooter("已开始新初筛");
+        }
+
+        function switchView(view) {
+            document.querySelectorAll(".segment").forEach((button) => {
+                button.classList.toggle("active", button.dataset.view === view);
+            });
+            elements.formView.classList.toggle("hidden", view !== "form");
+            elements.rulesView.classList.toggle("hidden", view !== "rules");
+            elements.notesView.classList.toggle("hidden", view !== "notes");
+        }
+
+        function updateFooter(message) {
+            const status = message || (lastSavedAt ? `已保存：${lastSavedAt}` : "未保存");
+            elements.footerInfo.textContent = `当前状态：${status}`;
+        }
+
+        function appendRemark(text) {
+            const field = document.getElementById("remarks");
+            field.value = field.value ? `${field.value}\n${text}` : text;
+        }
+
+        function setField(id, value) {
+            document.getElementById(id).value = value;
+        }
+
+        function getField(id) {
+            return document.getElementById(id).value.trim();
+        }
+
+        function showToast(message, type = "success") {
+            elements.toast.textContent = message;
+            elements.toast.style.background = type === "error" ? "var(--red)" : "var(--green)";
+            elements.toast.classList.add("show");
+            window.clearTimeout(showToast.timer);
+            showToast.timer = window.setTimeout(() => {
+                elements.toast.classList.remove("show");
+            }, 1800);
+        }
+
+        function formatDateTime(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, "0");
+            const day = String(date.getDate()).padStart(2, "0");
+            const hour = String(date.getHours()).padStart(2, "0");
+            const minute = String(date.getMinutes()).padStart(2, "0");
+            return `${year}-${month}-${day} ${hour}:${minute}`;
+        }
+
+        function escapeCsv(value) {
+            return `"${String(value).replace(/"/g, '""')}"`;
+        }
+
+        init();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>春苗基金会 - 早产儿救助热线登记引导</title>
+    <link rel="icon" href="data:,">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blue: #2f6fb3;
+            --blue-dark: #1f4f84;
+            --green: #2f8f68;
+            --amber: #c77a12;
+            --red: #bf3a30;
+            --ink: #1f2933;
+            --muted: #667085;
+            --line: #d9e2ec;
+            --soft: #f5f8fb;
+            --white: #ffffff;
+            --shadow: 0 10px 24px rgba(31, 41, 51, 0.08);
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+            background: #eef3f8;
+            color: var(--ink);
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        .app {
+            min-height: 100vh;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+        }
+
+        .topbar {
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 24px;
+            background: var(--blue-dark);
+            color: var(--white);
+            box-shadow: 0 2px 10px rgba(31, 41, 51, 0.18);
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 19px;
+            line-height: 1.25;
+            font-weight: 700;
+        }
+
+        .brand span {
+            color: #d8e8f6;
+            font-size: 12px;
+        }
+
+        .top-actions,
+        .footer-actions,
+        .step-actions,
+        .segmented,
+        .quick-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            min-height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            padding: 7px 12px;
+            background: var(--white);
+            color: var(--ink);
+            cursor: pointer;
+            text-decoration: none;
+            transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+        }
+
+        .btn:hover {
+            border-color: #9fb6cd;
+        }
+
+        .btn.primary {
+            background: var(--blue);
+            color: var(--white);
+        }
+
+        .btn.primary:hover {
+            background: #27639f;
+        }
+
+        .btn.success {
+            background: var(--green);
+            color: var(--white);
+        }
+
+        .btn.danger {
+            background: var(--red);
+            color: var(--white);
+        }
+
+        .btn.ghost {
+            background: transparent;
+            color: var(--white);
+            border-color: rgba(255, 255, 255, 0.34);
+        }
+
+        .btn.small {
+            min-height: 30px;
+            padding: 5px 9px;
+            font-size: 12px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 290px minmax(430px, 1fr) 380px;
+            gap: 16px;
+            padding: 16px;
+            min-height: 0;
+        }
+
+        .panel {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--line);
+            background: #fbfdff;
+        }
+
+        .panel-header h2 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .panel-body {
+            padding: 16px;
+            overflow: auto;
+        }
+
+        .flow-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .flow-step {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 32px 1fr auto;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid var(--line);
+            border-left-width: 4px;
+            border-left-color: #b8c7d6;
+            background: var(--white);
+            border-radius: 8px;
+            padding: 10px;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .flow-step:hover {
+            border-color: #9fb6cd;
+        }
+
+        .flow-step.active {
+            border-color: var(--blue);
+            border-left-color: var(--blue);
+            background: #eef6ff;
+        }
+
+        .flow-step.done {
+            border-left-color: var(--green);
+        }
+
+        .flow-index {
+            width: 28px;
+            height: 28px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #e9eff6;
+            color: var(--blue-dark);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .flow-step.active .flow-index {
+            background: var(--blue);
+            color: var(--white);
+        }
+
+        .flow-title {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .flow-subtitle {
+            display: block;
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.35;
+        }
+
+        .flow-status {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .progress-box {
+            margin-top: 14px;
+            padding: 12px;
+            background: var(--soft);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+        }
+
+        .progress-track {
+            height: 8px;
+            background: #d9e2ec;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0;
+            background: var(--green);
+            transition: width 0.2s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .current-card {
+            display: grid;
+            gap: 14px;
+        }
+
+        .stage-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .stage-kicker {
+            color: var(--blue);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .stage-title {
+            margin: 4px 0 0;
+            font-size: 24px;
+            line-height: 1.25;
+            font-weight: 800;
+            letter-spacing: 0;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+            border-radius: 999px;
+            padding: 3px 9px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .badge.blue {
+            background: #e2f0ff;
+            color: var(--blue-dark);
+        }
+
+        .badge.green {
+            background: #e0f4ea;
+            color: #176848;
+        }
+
+        .badge.amber {
+            background: #fff1d6;
+            color: #8a4d00;
+        }
+
+        .badge.red {
+            background: #ffe5e2;
+            color: #8d241d;
+        }
+
+        .script-card,
+        .note-card,
+        .decision-card {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--white);
+        }
+
+        .script-card {
+            border-left: 5px solid var(--blue);
+            background: #fbfdff;
+        }
+
+        .script-card h3,
+        .note-card h3,
+        .decision-card h3 {
+            margin: 0;
+            padding: 12px 14px 0;
+            font-size: 14px;
+        }
+
+        .script-text {
+            margin: 0;
+            padding: 10px 14px 14px;
+            font-size: 20px;
+            line-height: 1.65;
+            font-weight: 700;
+            color: #17212b;
+        }
+
+        .tips,
+        .checks,
+        .collector-list {
+            margin: 0;
+            padding: 10px 14px 14px 32px;
+            color: #344054;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .checks {
+            list-style: none;
+            padding-left: 14px;
+        }
+
+        .checks li {
+            margin: 8px 0;
+            display: grid;
+            grid-template-columns: 22px 1fr;
+            gap: 8px;
+            align-items: start;
+        }
+
+        .checks input {
+            width: 17px;
+            height: 17px;
+            margin-top: 2px;
+        }
+
+        .decision-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            padding: 12px 14px 14px;
+        }
+
+        .decision-btn {
+            min-height: 44px;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            background: #f8fafc;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .decision-btn:hover {
+            border-color: #9fb6cd;
+            background: #eef6ff;
+        }
+
+        .decision-btn.pass {
+            color: #176848;
+        }
+
+        .decision-btn.stop {
+            color: #8d241d;
+        }
+
+        .quick-actions {
+            justify-content: space-between;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            color: #52616f;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            min-height: 38px;
+            border: 1px solid #cdd7e2;
+            border-radius: 6px;
+            padding: 8px 10px;
+            background: var(--white);
+            color: var(--ink);
+        }
+
+        .field textarea {
+            min-height: 74px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            outline: 2px solid rgba(47, 111, 179, 0.18);
+            border-color: var(--blue);
+        }
+
+        .segmented {
+            padding: 4px;
+            background: #e9eff6;
+            border-radius: 7px;
+        }
+
+        .segment {
+            min-height: 30px;
+            border: 0;
+            border-radius: 5px;
+            padding: 5px 9px;
+            background: transparent;
+            color: #52616f;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .segment.active {
+            background: var(--white);
+            color: var(--blue-dark);
+            box-shadow: 0 1px 4px rgba(31, 41, 51, 0.12);
+        }
+
+        .scope-box {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--soft);
+        }
+
+        .scope-box h3 {
+            margin: 0;
+            font-size: 13px;
+        }
+
+        .scope-list {
+            display: grid;
+            gap: 7px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+
+        .scope-list li {
+            padding: 8px;
+            border-radius: 6px;
+            background: var(--white);
+            border: 1px solid #e2e8f0;
+        }
+
+        .result-box {
+            display: none;
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            line-height: 1.55;
+            font-size: 14px;
+        }
+
+        .result-box.show {
+            display: block;
+        }
+
+        .result-box.pass {
+            border-color: #9ed6be;
+            background: #ecf8f2;
+            color: #176848;
+        }
+
+        .result-box.stop {
+            border-color: #f1aaa4;
+            background: #fff0ee;
+            color: #8d241d;
+        }
+
+        .result-box.wait {
+            border-color: #efcb85;
+            background: #fff8e9;
+            color: #7a4c09;
+        }
+
+        .footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 58px;
+            padding: 10px 16px;
+            background: var(--white);
+            border-top: 1px solid var(--line);
+        }
+
+        .footer-info {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .toast {
+            position: fixed;
+            right: 16px;
+            bottom: 72px;
+            max-width: 320px;
+            border-radius: 8px;
+            padding: 11px 14px;
+            color: var(--white);
+            background: var(--green);
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateY(12px);
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 20;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 1160px) {
+            .layout {
+                grid-template-columns: 250px minmax(360px, 1fr);
+            }
+
+            .right-panel {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .topbar,
+            .footer {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .layout {
+                grid-template-columns: 1fr;
+                padding: 10px;
+            }
+
+            .panel-body {
+                padding: 12px;
+            }
+
+            .form-grid,
+            .decision-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stage-line {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .script-text {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <header class="topbar">
+            <div class="brand">
+                <h1>春苗基金会早产儿救助热线登记引导</h1>
+                <span>按流程判断范围、说明排队、公示确认并采集登记信息</span>
+            </div>
+            <div class="top-actions">
+                <a class="btn ghost" href="screening.html">初筛页</a>
+                <button class="btn ghost" type="button" id="copyScriptBtn">复制当前话术</button>
+                <button class="btn ghost" type="button" id="saveBtn">保存登记</button>
+                <button class="btn ghost" type="button" id="exportBtn">导出 CSV</button>
+            </div>
+        </header>
+
+        <main class="layout">
+            <aside class="panel">
+                <div class="panel-header">
+                    <h2>流程导航</h2>
+                    <span class="badge blue" id="currentStepBadge">1 / 9</span>
+                </div>
+                <div class="panel-body">
+                    <div class="flow-list" id="flowList"></div>
+                    <div class="progress-box">
+                        <div class="progress-track">
+                            <div class="progress-bar" id="progressBar"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span id="progressCount">已完成 0 项</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>当前话术</h2>
+                    <div class="step-actions">
+                        <button class="btn small" type="button" id="prevBtn">上一步</button>
+                        <button class="btn small primary" type="button" id="nextBtn">下一步</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="current-card">
+                        <div class="stage-line">
+                            <div>
+                                <div class="stage-kicker" id="stageKicker">开场</div>
+                                <h2 class="stage-title" id="stageTitle">开场问候</h2>
+                            </div>
+                            <span class="badge amber" id="stageBadge">问清来意</span>
+                        </div>
+
+                        <article class="script-card">
+                            <h3>社工话术</h3>
+                            <p class="script-text" id="scriptText"></p>
+                        </article>
+
+                        <article class="note-card" id="tipsCard">
+                            <h3>处理提示</h3>
+                            <ul class="tips" id="tipsList"></ul>
+                        </article>
+
+                        <article class="decision-card" id="decisionCard">
+                            <h3>本步处理</h3>
+                            <div class="decision-grid" id="decisionGrid"></div>
+                        </article>
+
+                        <div class="quick-actions">
+                            <button class="btn success" type="button" id="doneBtn">标记本步完成</button>
+                            <button class="btn danger" type="button" id="stopBtn">终止/无法登记</button>
+                        </div>
+
+                        <div class="result-box" id="resultBox"></div>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="panel right-panel">
+                <div class="panel-header">
+                    <h2>登记信息</h2>
+                    <div class="segmented" role="tablist" aria-label="信息视图">
+                        <button class="segment active" type="button" data-view="form">表单</button>
+                        <button class="segment" type="button" data-view="scope">范围</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div id="formView">
+                        <form class="form-grid" id="guideForm">
+                            <div class="field">
+                                <label for="callTime">来电时间</label>
+                                <input id="callTime" name="callTime" readonly>
+                            </div>
+                            <div class="field">
+                                <label for="callerRelation">来电人</label>
+                                <select id="callerRelation" name="callerRelation">
+                                    <option value="">请选择</option>
+                                    <option value="爸爸">爸爸</option>
+                                    <option value="妈妈">妈妈</option>
+                                    <option value="其他家属">其他家属</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="phone">来电电话</label>
+                                <input id="phone" name="phone" placeholder="填写来电号码">
+                            </div>
+                            <div class="field">
+                                <label for="backupPhone">备用电话</label>
+                                <input id="backupPhone" name="backupPhone" placeholder="另一个联系人电话">
+                            </div>
+                            <div class="field">
+                                <label for="hospitalName">医院全称</label>
+                                <input id="hospitalName" name="hospitalName" placeholder="医院名字、省市">
+                            </div>
+                            <div class="field">
+                                <label for="hospitalProvince">合作医院省份</label>
+                                <select id="hospitalProvince" name="hospitalProvince">
+                                    <option value="">请选择省份</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="hospitalCity">合作医院城市</label>
+                                <select id="hospitalCity" name="hospitalCity" disabled>
+                                    <option value="">请先选择省份</option>
+                                </select>
+                            </div>
+                            <div class="field full">
+                                <label for="cooperativeHospital">合作医院</label>
+                                <select id="cooperativeHospital" name="cooperativeHospital" disabled>
+                                    <option value="">请先选择城市</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="birthDate">出生日期</label>
+                                <input id="birthDate" name="birthDate" type="date">
+                            </div>
+                            <div class="field">
+                                <label for="babyHospitalName">医院用名</label>
+                                <input id="babyHospitalName" name="babyHospitalName" placeholder="宝宝在医院用的名字">
+                            </div>
+                            <div class="field">
+                                <label for="babyHukouName">户口名</label>
+                                <input id="babyHukouName" name="babyHukouName" placeholder="如未上户口可记录未办理">
+                            </div>
+                            <div class="field">
+                                <label for="gender">性别</label>
+                                <select id="gender" name="gender">
+                                    <option value="">请选择</option>
+                                    <option value="男">男</option>
+                                    <option value="女">女</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="hukouLocation">户口所在地</label>
+                                <input id="hukouLocation" name="hukouLocation" placeholder="省、市">
+                            </div>
+                            <div class="field">
+                                <label for="gestationWeeks">孕周</label>
+                                <input id="gestationWeeks" name="gestationWeeks" type="number" min="20" max="42" placeholder="周">
+                            </div>
+                            <div class="field">
+                                <label for="gestationDays">加几天</label>
+                                <input id="gestationDays" name="gestationDays" type="number" min="0" max="6" placeholder="0-6">
+                            </div>
+                            <div class="field">
+                                <label for="birthWeight">出生体重(g)</label>
+                                <input id="birthWeight" name="birthWeight" type="number" min="300" placeholder="例如 1450">
+                            </div>
+                            <div class="field">
+                                <label for="currentWeight">现在体重</label>
+                                <input id="currentWeight" name="currentWeight" placeholder="例如 4斤2两">
+                            </div>
+                            <div class="field">
+                                <label for="stillHospitalized">当前住院</label>
+                                <select id="stillHospitalized" name="stillHospitalized">
+                                    <option value="">请选择</option>
+                                    <option value="是">是</option>
+                                    <option value="否">否</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="stayEstimate">预计还需住院</label>
+                                <input id="stayEstimate" name="stayEstimate" placeholder="医生说还要多久">
+                            </div>
+                            <div class="field">
+                                <label for="hasTransfer">出院/转院</label>
+                                <select id="hasTransfer" name="hasTransfer">
+                                    <option value="">请选择</option>
+                                    <option value="没有">没有</option>
+                                    <option value="出过院">出过院</option>
+                                    <option value="转过院">转过院</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="regionOrHospital">地区/医院</label>
+                                <select id="regionOrHospital" name="regionOrHospital">
+                                    <option value="">请选择</option>
+                                    <option value="广东">广东</option>
+                                    <option value="云南">云南</option>
+                                    <option value="贵州">贵州</option>
+                                    <option value="安徽">安徽</option>
+                                    <option value="福建">福建</option>
+                                    <option value="江西">江西</option>
+                                    <option value="重庆">重庆</option>
+                                    <option value="河南">河南</option>
+                                    <option value="八一医院">八一医院</option>
+                                    <option value="北大医院大兴院区">北大医院大兴院区</option>
+                                    <option value="合作医院">合作医院</option>
+                                    <option value="其他">其他</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="totalCost">总花费</label>
+                                <input id="totalCost" name="totalCost" placeholder="截至目前">
+                            </div>
+                            <div class="field">
+                                <label for="paidCost">已交费用</label>
+                                <input id="paidCost" name="paidCost" placeholder="已交多少钱">
+                            </div>
+                            <div class="field">
+                                <label for="debtAmount">外债</label>
+                                <input id="debtAmount" name="debtAmount" placeholder="房贷/车贷/治病借款">
+                            </div>
+                            <div class="field">
+                                <label for="insurance">医保情况</label>
+                                <input id="insurance" name="insurance" placeholder="新农合/居民医保/未办理">
+                            </div>
+                            <div class="field">
+                                <label for="otherHelp">其他平台</label>
+                                <input id="otherHelp" name="otherHelp" placeholder="是否咨询其他机构">
+                            </div>
+                            <div class="field">
+                                <label for="queueConsent">接受排队</label>
+                                <select id="queueConsent" name="queueConsent">
+                                    <option value="">未确认</option>
+                                    <option value="接受">接受</option>
+                                    <option value="不接受">不接受</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="publicityConsent">同意公示</label>
+                                <select id="publicityConsent" name="publicityConsent">
+                                    <option value="">未确认</option>
+                                    <option value="同意">同意</option>
+                                    <option value="不同意">不同意</option>
+                                </select>
+                            </div>
+                            <div class="field full">
+                                <label for="notes">病情和补充记录</label>
+                                <textarea id="notes" name="notes" placeholder="记录家长说明、NEC情况、转院经过、欠费、疑问等"></textarea>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div id="scopeView" class="hidden">
+                        <div class="scope-box">
+                            <h3>早产判断条件</h3>
+                            <ul class="scope-list">
+                                <li>孕周小于等于 32 周。</li>
+                                <li>32+1 到 34+0 之前，且出生体重小于 1500 克。</li>
+                                <li>医生说宝宝仍需住院，需记录预计住院时长。</li>
+                                <li>NEC 坏死性小肠结肠炎，孕周小于 37 周，且一年内。</li>
+                            </ul>
+                        </div>
+                        <div class="scope-box">
+                            <h3>热线登记排队地区/医院</h3>
+                            <ul class="scope-list">
+                                <li>广东、云南、贵州、安徽、福建、江西、重庆、河南。</li>
+                                <li>八一医院、北大医院大兴院区。</li>
+                            </ul>
+                        </div>
+                        <div class="scope-box">
+                            <h3>合作医院处理</h3>
+                            <ul class="scope-list">
+                                <li>请家长院内咨询医护或社工。</li>
+                                <li>如未咨询到，可在来电这边帮家长核实。</li>
+                                <li>合作医院较多、负责人不同，热线不直接提供每个医院电话。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-info" id="footerInfo">当前状态：未保存</div>
+            <div class="footer-actions">
+                <button class="btn" type="button" id="evaluateBtn">自动判断范围</button>
+                <button class="btn" type="button" id="resetBtn">新来电</button>
+            </div>
+        </footer>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const steps = [
+            {
+                stage: "开场",
+                title: "开场问候",
+                badge: "问清来意",
+                script: "你好，春苗基金会，请问有什么能帮助到您的？",
+                tips: [
+                    "家长表明来意后，继续询问孩子情况。",
+                    "如果家长说想申请救助或资助，进入早产/先心等病情判断。"
+                ],
+                decisions: [
+                    { label: "进入病情询问", action: "next", type: "pass" }
+                ]
+            },
+            {
+                stage: "开场",
+                title: "了解孩子情况",
+                badge: "确认病种",
+                script: "咱们孩子什么情况？",
+                tips: [
+                    "记录家长描述，例如早产、先心、NEC等。",
+                    "本 MVP 聚焦早产儿救助登记流程。"
+                ],
+                decisions: [
+                    { label: "早产/NEC，继续", action: "next", type: "pass" },
+                    { label: "非早产范围", action: "stop", type: "stop", message: "当前页面只覆盖早产儿热线登记流程，可转其他项目流程处理。" }
+                ]
+            },
+            {
+                stage: "第一阶段",
+                title: "判断早产申请范围",
+                badge: "关键判断",
+                script: "咱们宝宝出生孕周是多少啊？",
+                tips: [
+                    "如果家长说“30周多3”，追问“具体是30周加几呢？”",
+                    "提醒以出生证明为准，问清出生证明怎么写。",
+                    "同时记录出生体重，便于判断 32+1 到 34+0 且小于 1500 克的情况。"
+                ],
+                checks: [
+                    "孕周小于等于 32 周。",
+                    "32+1 到 34+0 之前，且出生体重小于 1500 克。",
+                    "医生说仍需住院，已记录预计住院时长。",
+                    "NEC 坏死性小肠结肠炎，孕周小于 37 周，一年内。"
+                ],
+                decisions: [
+                    { label: "符合任一条件", action: "next", type: "pass" },
+                    { label: "不符合条件", action: "stop", type: "stop", message: "经初步判断不在早产儿救助登记范围内，无法进入排队登记。" }
+                ]
+            },
+            {
+                stage: "第一阶段",
+                title: "确认医院信息",
+                badge: "医院全称",
+                script: "孩子出生日期、现在在哪个医院住院呢？说一下医院名字。",
+                tips: [
+                    "医院名字不清楚时，让家长说全名，并搜索确认医院全称、省、市。",
+                    "医院存在多个名字时，建议登记全称。"
+                ],
+                decisions: [
+                    { label: "已确认医院", action: "next", type: "pass" }
+                ]
+            },
+            {
+                stage: "第一阶段",
+                title: "确认住院情况",
+                badge: "住院/转院",
+                script: "孩子中间出过院或者转院吗？医生有没有说宝宝还需要住院多久？",
+                tips: [
+                    "分别记录是否出院、是否转院、当前是否仍在住院。",
+                    "如果医生提到仍需住院多久，需要记录原话或大致时间。"
+                ],
+                decisions: [
+                    { label: "已记录住院情况", action: "next", type: "pass" }
+                ]
+            },
+            {
+                stage: "第二阶段",
+                title: "判断是否热线排队登记",
+                badge: "地区/医院",
+                script: "我这边先确认一下，您所在地区或医院是否需要通过热线登记排队。",
+                tips: [
+                    "需要热线登记排队：广东、云南、贵州、安徽、福建、江西、重庆、河南、八一医院、北大医院大兴院区。",
+                    "合作医院：请家长院内咨询医护或社工；如未咨询到，热线可帮忙核实。",
+                    "排队字段建议放在表单最上面，便于接线员先判断。"
+                ],
+                decisions: [
+                    { label: "需要热线排队", action: "next", type: "pass" },
+                    { label: "合作医院院内咨询", action: "wait", type: "stop", message: "请家长先在院内咨询医护或社工；如果未咨询到，可记录信息后帮忙核实。" }
+                ]
+            },
+            {
+                stage: "第二阶段",
+                title: "排队等待确认",
+                badge: "必须确认",
+                script: "需要跟您说明一下，我们的求助是从热线登记排队开始的，目前排队的家庭还比较多。如果在宝宝出院前没有排到、或者来不及走完申请流程的话，我们这边是帮助不到您的。请问这个排队等待您可以接受吗？",
+                tips: [
+                    "家长问现在排多少、多久能排到时，说明大概排队时间较长，再次确认是否愿意等待。",
+                    "家长明确接受后，再继续信息公示确认。"
+                ],
+                decisions: [
+                    { label: "接受排队", action: "setQueueYes", type: "pass" },
+                    { label: "不接受排队", action: "setQueueNo", type: "stop", message: "家长不接受排队等待，本次无法继续热线登记。" }
+                ]
+            },
+            {
+                stage: "第二阶段",
+                title: "信息公示确认",
+                badge: "必须同意",
+                script: "还有一个需要提醒您的，申请不代表一定能获得资助。如果说最后有资助的话，因为这个款项是来自于社会捐赠的，我们需要向捐赠方进行信息公示，您同意吗？",
+                tips: [
+                    "家长问怎么公示时，说明款项来自社会捐赠，需要提供孩子信息和照片，实际都会打码。",
+                    "可提示家长参考春苗公众号、腾讯公益、支付宝公益上的项目公示信息。",
+                    "家长不同意时，不能做排队登记。"
+                ],
+                decisions: [
+                    { label: "同意公示", action: "setPublicityYes", type: "pass" },
+                    { label: "不同意公示", action: "setPublicityNo", type: "stop", message: "家长不同意信息公示，我们没办法帮助做排队登记。" }
+                ]
+            },
+            {
+                stage: "第三阶段",
+                title: "排队登记信息采集",
+                badge: "8项采集",
+                script: "下面做排队登记，我问几个问题，您这边回答就行。",
+                tips: [
+                    "宝宝在医院用的名字是什么？是不是他的户口名？",
+                    "户口名是什么？男孩女孩？户口所在省市是哪？",
+                    "截止到现在宝宝在医院总共花了多少钱？一共交了多少？有没有欠费？",
+                    "家里有借外债吗？比如房贷、车贷，或者给宝宝治病借钱都算，大概总共有多少？",
+                    "现在宝宝医保办了吗？是新农合还是居民医保？报销比例清楚吗？出院可以直接结算吗？",
+                    "除了春苗之外，还有咨询到其他能申请的机构或平台吗？",
+                    "宝宝出生体重和现在体重分别是多少？",
+                    "来的是孩子爸爸/妈妈的电话，我们还需要再记录一个联系人的电话。"
+                ],
+                decisions: [
+                    { label: "登记完成", action: "finish", type: "pass" }
+                ]
+            },
+            {
+                stage: "结束",
+                title: "结束语",
+                badge: "完成",
+                script: "感谢您的咨询，我们已经做好登记，如果排队排到的话，我们会联系您的。您看还有什么疑问吗？再见！",
+                tips: [
+                    "保存登记记录。",
+                    "如家长有疑问，按前面排队等待和公示说明重复解释。"
+                ],
+                decisions: [
+                    { label: "保存并完成", action: "save", type: "pass" }
+                ]
+            }
+        ];
+
+        const queueTargets = ["广东", "云南", "贵州", "安徽", "福建", "江西", "重庆", "河南", "八一医院", "北大医院大兴院区"];
+        const cooperativeHospitals = [
+            { province: "安徽省", city: "合肥市", name: "合肥市包河区上善关爱中心" },
+            { province: "北京市", city: "北京市", name: "北京协和医院" },
+            { province: "北京市", city: "北京市", name: "解放军第七医学中心(八一医院)" },
+            { province: "北京市", city: "北京市", name: "北京大学第一医院(大兴院区)" },
+            { province: "天津市", city: "天津市", name: "北京慈缘慈善基金会" },
+            { province: "河南省", city: "郑州市", name: "郑州大学第三附属医院(河南省妇幼保健院)" },
+            { province: "广东省", city: "广州市", name: "广州医科大学附属妇女儿童医疗中心（广州市妇女儿童医疗中心(广州市儿童医院/广州市妇婴医院/广州市妇幼保健院)" },
+            { province: "广东省", city: "广州市", name: "广东省第二人民医院" },
+            { province: "广东省", city: "广州市", name: "广州医科大学附属第三医院" },
+            { province: "广东省", city: "广州市", name: "广州市北达博雅社会工作资源中心" },
+            { province: "广东省", city: "深圳市", name: "深圳市妇幼保健院" },
+            { province: "广东省", city: "深圳市", name: "深圳市儿童医院" },
+            { province: "广东省", city: "深圳市", name: "北京大学深圳医院" },
+            { province: "广东省", city: "高州市", name: "高州市人民医院" },
+            { province: "广东省", city: "湛江市", name: "广东医科大学附属医院" },
+            { province: "广东省", city: "佛山市", name: "广州医科大学顺德妇女儿童医院(佛山市顺德区妇幼保健院)" },
+            { province: "广西壮族自治区", city: "南宁市", name: "广西壮族自治区妇幼保健院" },
+            { province: "广西壮族自治区", city: "南宁市", name: "广西壮族自治区人民医院" },
+            { province: "山东省", city: "济南市", name: "山东省立医院" },
+            { province: "山东省", city: "青岛市", name: "青岛市妇女儿童医院" },
+            { province: "云南省", city: "昆明市", name: "昆明市呈贡区云加益社会工作服务中心" },
+            { province: "云南省", city: "曲靖市", name: "曲靖市第三人民医院" },
+            { province: "吉林省", city: "长春市", name: "吉林大学第三附属医院(吉林大学白求恩医院)" },
+            { province: "四川省", city: "成都市", name: "成都市妇女儿童中心医院" },
+            { province: "四川省", city: "成都市", name: "成都高新区妇女儿童医院(成都高新区妇幼保健院)" },
+            { province: "青海省", city: "西宁市", name: "青海大学附属医院" },
+            { province: "湖南省", city: "长沙市", name: "长沙市妇幼保健院" },
+            { province: "湖南省", city: "长沙市", name: "中南大学湘雅三医院" },
+            { province: "湖南省", city: "长沙市", name: "湖南省儿童医院" },
+            { province: "湖北省", city: "武汉市", name: "武汉儿童医院" },
+            { province: "贵州省", city: "贵阳市", name: "上海儿童医疗中心贵州医院(贵州省人民医院观山湖院区)" },
+            { province: "贵州省", city: "贵阳市", name: "贵阳市妇幼保健院" },
+            { province: "福建省", city: "福州市", name: "福建省儿童医院" },
+            { province: "浙江省", city: "温州市", name: "温州医科大学附属第二医院" },
+            { province: "江西省", city: "南昌市", name: "江西省妇幼保健院(江西省妇女儿童医学中心)" }
+        ];
+        const completedSteps = new Set();
+        let currentStep = 0;
+        let lastSavedAt = "";
+
+        const elements = {
+            flowList: document.getElementById("flowList"),
+            currentStepBadge: document.getElementById("currentStepBadge"),
+            progressBar: document.getElementById("progressBar"),
+            progressCount: document.getElementById("progressCount"),
+            progressPercent: document.getElementById("progressPercent"),
+            stageKicker: document.getElementById("stageKicker"),
+            stageTitle: document.getElementById("stageTitle"),
+            stageBadge: document.getElementById("stageBadge"),
+            scriptText: document.getElementById("scriptText"),
+            tipsList: document.getElementById("tipsList"),
+            decisionGrid: document.getElementById("decisionGrid"),
+            resultBox: document.getElementById("resultBox"),
+            footerInfo: document.getElementById("footerInfo"),
+            callTime: document.getElementById("callTime"),
+            guideForm: document.getElementById("guideForm"),
+            formView: document.getElementById("formView"),
+            scopeView: document.getElementById("scopeView"),
+            toast: document.getElementById("toast")
+        };
+
+        function init() {
+            elements.callTime.value = formatDateTime(new Date());
+            populateHospitalProvinces();
+            renderFlow();
+            renderStep();
+            bindEvents();
+            loadDraft();
+            updateFooter();
+        }
+
+        function bindEvents() {
+            document.getElementById("prevBtn").addEventListener("click", () => goToStep(currentStep - 1));
+            document.getElementById("nextBtn").addEventListener("click", () => {
+                markDone(currentStep);
+                goToStep(currentStep + 1);
+            });
+            document.getElementById("doneBtn").addEventListener("click", () => {
+                markDone(currentStep);
+                showToast("已标记本步完成");
+            });
+            document.getElementById("stopBtn").addEventListener("click", () => showResult("stop", "已记录为终止/无法登记，请在备注中补充原因。"));
+            document.getElementById("copyScriptBtn").addEventListener("click", copyCurrentScript);
+            document.getElementById("saveBtn").addEventListener("click", saveRecord);
+            document.getElementById("exportBtn").addEventListener("click", exportRecords);
+            document.getElementById("resetBtn").addEventListener("click", resetCall);
+            document.getElementById("evaluateBtn").addEventListener("click", evaluateEligibility);
+            document.getElementById("hospitalProvince").addEventListener("change", onHospitalProvinceChange);
+            document.getElementById("hospitalCity").addEventListener("change", onHospitalCityChange);
+            document.getElementById("cooperativeHospital").addEventListener("change", onCooperativeHospitalChange);
+            elements.guideForm.addEventListener("input", saveDraft);
+            elements.guideForm.addEventListener("change", saveDraft);
+
+            document.querySelectorAll(".segment").forEach((button) => {
+                button.addEventListener("click", () => switchView(button.dataset.view));
+            });
+        }
+
+        function renderFlow() {
+            elements.flowList.innerHTML = "";
+            steps.forEach((step, index) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "flow-step";
+                button.addEventListener("click", () => goToStep(index));
+                button.innerHTML = `
+                    <span class="flow-index">${index + 1}</span>
+                    <span>
+                        <span class="flow-title">${step.title}</span>
+                        <span class="flow-subtitle">${step.stage}</span>
+                    </span>
+                    <span class="flow-status" data-step-status="${index}">待办</span>
+                `;
+                elements.flowList.appendChild(button);
+            });
+        }
+
+        function renderStep() {
+            const step = steps[currentStep];
+            elements.stageKicker.textContent = step.stage;
+            elements.stageTitle.textContent = step.title;
+            elements.stageBadge.textContent = step.badge;
+            elements.scriptText.textContent = step.script;
+            elements.currentStepBadge.textContent = `${currentStep + 1} / ${steps.length}`;
+
+            elements.tipsList.innerHTML = "";
+            const listItems = step.checks || step.tips || [];
+            listItems.forEach((tip, index) => {
+                const li = document.createElement("li");
+                if (step.checks) {
+                    li.innerHTML = `<input type="checkbox" aria-label="条件${index + 1}"><span>${tip}</span>`;
+                    elements.tipsList.className = "checks";
+                } else {
+                    li.textContent = tip;
+                    elements.tipsList.className = "tips";
+                }
+                elements.tipsList.appendChild(li);
+            });
+
+            elements.decisionGrid.innerHTML = "";
+            step.decisions.forEach((decision) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = `decision-btn ${decision.type || ""}`;
+                button.textContent = decision.label;
+                button.addEventListener("click", () => handleDecision(decision));
+                elements.decisionGrid.appendChild(button);
+            });
+
+            document.querySelectorAll(".flow-step").forEach((item, index) => {
+                item.classList.toggle("active", index === currentStep);
+                item.classList.toggle("done", completedSteps.has(index));
+                const status = item.querySelector("[data-step-status]");
+                status.textContent = completedSteps.has(index) ? "完成" : "待办";
+            });
+
+            document.getElementById("prevBtn").disabled = currentStep === 0;
+            document.getElementById("nextBtn").disabled = currentStep === steps.length - 1;
+            clearResult();
+            updateProgress();
+            updateFooter();
+        }
+
+        function handleDecision(decision) {
+            if (decision.action === "next") {
+                markDone(currentStep);
+                goToStep(currentStep + 1);
+                return;
+            }
+            if (decision.action === "stop") {
+                showResult("stop", decision.message || "本次无法继续登记。");
+                return;
+            }
+            if (decision.action === "wait") {
+                showResult("wait", decision.message || "请先按合作医院流程处理。");
+                return;
+            }
+            if (decision.action === "setQueueYes") {
+                document.getElementById("queueConsent").value = "接受";
+                markDone(currentStep);
+                saveDraft();
+                goToStep(currentStep + 1);
+                return;
+            }
+            if (decision.action === "setQueueNo") {
+                document.getElementById("queueConsent").value = "不接受";
+                saveDraft();
+                showResult("stop", decision.message);
+                return;
+            }
+            if (decision.action === "setPublicityYes") {
+                document.getElementById("publicityConsent").value = "同意";
+                markDone(currentStep);
+                saveDraft();
+                goToStep(currentStep + 1);
+                return;
+            }
+            if (decision.action === "setPublicityNo") {
+                document.getElementById("publicityConsent").value = "不同意";
+                saveDraft();
+                showResult("stop", decision.message);
+                return;
+            }
+            if (decision.action === "finish") {
+                markDone(currentStep);
+                goToStep(currentStep + 1);
+                return;
+            }
+            if (decision.action === "save") {
+                markDone(currentStep);
+                saveRecord();
+            }
+        }
+
+        function goToStep(index) {
+            if (index < 0 || index >= steps.length) return;
+            currentStep = index;
+            renderStep();
+        }
+
+        function markDone(index) {
+            completedSteps.add(index);
+            updateProgress();
+            updateFooter();
+        }
+
+        function updateProgress() {
+            const done = completedSteps.size;
+            const percent = Math.round((done / steps.length) * 100);
+            elements.progressBar.style.width = `${percent}%`;
+            elements.progressCount.textContent = `已完成 ${done} 项`;
+            elements.progressPercent.textContent = `${percent}%`;
+        }
+
+        function populateHospitalProvinces(selectedProvince = "") {
+            const provinceSelect = document.getElementById("hospitalProvince");
+            const provinces = [...new Set(cooperativeHospitals.map((hospital) => hospital.province))].sort((a, b) => a.localeCompare(b, "zh-CN"));
+            provinceSelect.innerHTML = '<option value="">请选择省份</option>';
+            provinces.forEach((province) => {
+                const option = document.createElement("option");
+                option.value = province;
+                option.textContent = province;
+                provinceSelect.appendChild(option);
+            });
+            provinceSelect.value = selectedProvince;
+            populateHospitalCities(selectedProvince);
+        }
+
+        function populateHospitalCities(province, selectedCity = "") {
+            const citySelect = document.getElementById("hospitalCity");
+            const hospitalSelect = document.getElementById("cooperativeHospital");
+            citySelect.innerHTML = province ? '<option value="">请选择城市</option>' : '<option value="">请先选择省份</option>';
+            citySelect.disabled = !province;
+            hospitalSelect.innerHTML = '<option value="">请先选择城市</option>';
+            hospitalSelect.disabled = true;
+
+            if (!province) return;
+
+            const cities = [...new Set(cooperativeHospitals.filter((hospital) => hospital.province === province).map((hospital) => hospital.city))]
+                .sort((a, b) => a.localeCompare(b, "zh-CN"));
+            cities.forEach((city) => {
+                const option = document.createElement("option");
+                option.value = city;
+                option.textContent = city;
+                citySelect.appendChild(option);
+            });
+            citySelect.value = selectedCity;
+            populateHospitals(province, selectedCity);
+        }
+
+        function populateHospitals(province, city, selectedHospital = "") {
+            const hospitalSelect = document.getElementById("cooperativeHospital");
+            hospitalSelect.innerHTML = city ? '<option value="">请选择医院</option>' : '<option value="">请先选择城市</option>';
+            hospitalSelect.disabled = !province || !city;
+
+            if (!province || !city) return;
+
+            cooperativeHospitals
+                .filter((hospital) => hospital.province === province && hospital.city === city)
+                .sort((a, b) => a.name.localeCompare(b.name, "zh-CN"))
+                .forEach((hospital) => {
+                    const option = document.createElement("option");
+                    option.value = hospital.name;
+                    option.textContent = hospital.name;
+                    hospitalSelect.appendChild(option);
+                });
+            hospitalSelect.value = selectedHospital;
+        }
+
+        function onHospitalProvinceChange() {
+            populateHospitalCities(document.getElementById("hospitalProvince").value);
+        }
+
+        function onHospitalCityChange() {
+            populateHospitals(document.getElementById("hospitalProvince").value, document.getElementById("hospitalCity").value);
+        }
+
+        function onCooperativeHospitalChange() {
+            const hospitalName = document.getElementById("cooperativeHospital").value;
+            if (!hospitalName) return;
+            document.getElementById("hospitalName").value = hospitalName;
+            document.getElementById("regionOrHospital").value = "合作医院";
+        }
+
+        function restoreHospitalSelectors(data) {
+            populateHospitalProvinces(data.hospitalProvince || "");
+            populateHospitalCities(data.hospitalProvince || "", data.hospitalCity || "");
+            populateHospitals(data.hospitalProvince || "", data.hospitalCity || "", data.cooperativeHospital || "");
+        }
+
+        function evaluateEligibility() {
+            const weeks = Number(document.getElementById("gestationWeeks").value);
+            const days = Number(document.getElementById("gestationDays").value || 0);
+            const weight = Number(document.getElementById("birthWeight").value);
+            const stayEstimate = document.getElementById("stayEstimate").value.trim();
+            const notes = document.getElementById("notes").value;
+            const regionOrHospital = document.getElementById("regionOrHospital").value;
+            const totalDays = weeks * 7 + days;
+            const targetTotalDays = 34 * 7;
+            const isWithin32 = weeks > 0 && totalDays <= 32 * 7;
+            const isLowWeightRange = weeks > 0 && totalDays >= (32 * 7 + 1) && totalDays < targetTotalDays && weight > 0 && weight < 1500;
+            const hasStayNeed = Boolean(stayEstimate);
+            const hasNec = /NEC|坏死性小肠结肠炎/i.test(notes) && weeks > 0 && weeks < 37;
+            const needsQueue = queueTargets.includes(regionOrHospital);
+
+            if (isWithin32 || isLowWeightRange || hasStayNeed || hasNec) {
+                const queueText = needsQueue ? "，且属于热线登记排队地区/医院。" : "；是否需要热线排队还需按医院合作情况确认。";
+                showResult("pass", `初步符合进入下一步的条件${queueText}`);
+                return;
+            }
+
+            showResult("stop", "当前信息暂未命中早产登记条件，请核对出生证明孕周、体重、NEC及住院时长。");
+        }
+
+        function showResult(type, message) {
+            elements.resultBox.className = `result-box show ${type}`;
+            elements.resultBox.textContent = message;
+        }
+
+        function clearResult() {
+            elements.resultBox.className = "result-box";
+            elements.resultBox.textContent = "";
+        }
+
+        async function copyCurrentScript() {
+            const step = steps[currentStep];
+            const text = `【${step.stage}-${step.title}】\n${step.script}`;
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast("当前话术已复制");
+            } catch (error) {
+                showToast("浏览器不允许复制，请手动选择话术", "error");
+            }
+        }
+
+        function collectFormData() {
+            const data = {};
+            new FormData(elements.guideForm).forEach((value, key) => {
+                data[key] = value;
+            });
+            data.currentStep = currentStep;
+            data.completedSteps = Array.from(completedSteps);
+            data.savedAt = lastSavedAt || "";
+            return data;
+        }
+
+        function fillForm(data) {
+            Object.entries(data).forEach(([key, value]) => {
+                const field = elements.guideForm.elements[key];
+                if (field && typeof value === "string") {
+                    field.value = value;
+                }
+            });
+            restoreHospitalSelectors(data);
+            if (Array.isArray(data.completedSteps)) {
+                completedSteps.clear();
+                data.completedSteps.forEach((item) => completedSteps.add(item));
+            }
+            if (Number.isInteger(data.currentStep)) {
+                currentStep = data.currentStep;
+            }
+            lastSavedAt = data.savedAt || "";
+            renderStep();
+        }
+
+        function saveDraft() {
+            const draft = collectFormData();
+            localStorage.setItem("chunmiaoGuideDraft", JSON.stringify(draft));
+            updateFooter("草稿已自动保存");
+        }
+
+        function loadDraft() {
+            const raw = localStorage.getItem("chunmiaoGuideDraft");
+            if (!raw) return;
+            try {
+                fillForm(JSON.parse(raw));
+            } catch (error) {
+                localStorage.removeItem("chunmiaoGuideDraft");
+            }
+        }
+
+        function saveRecord() {
+            lastSavedAt = formatDateTime(new Date());
+            const record = collectFormData();
+            record.savedAt = lastSavedAt;
+            const records = JSON.parse(localStorage.getItem("chunmiaoGuideRecords") || "[]");
+            records.push(record);
+            localStorage.setItem("chunmiaoGuideRecords", JSON.stringify(records));
+            localStorage.setItem("chunmiaoGuideDraft", JSON.stringify(record));
+            updateFooter("当前登记已保存");
+            showToast("登记已保存");
+        }
+
+        function exportRecords() {
+            const records = JSON.parse(localStorage.getItem("chunmiaoGuideRecords") || "[]");
+            if (!records.length) {
+                showToast("暂无已保存记录", "error");
+                return;
+            }
+
+            const headers = [
+                "保存时间", "来电时间", "来电人", "来电电话", "备用电话", "医院全称", "合作医院省份", "合作医院城市", "合作医院", "出生日期",
+                "医院用名", "户口名", "性别", "户口所在地", "孕周", "加几天", "出生体重",
+                "现在体重", "当前住院", "预计还需住院", "出院/转院", "地区/医院", "总花费",
+                "已交费用", "外债", "医保情况", "其他平台", "接受排队", "同意公示", "备注"
+            ];
+            const keys = [
+                "savedAt", "callTime", "callerRelation", "phone", "backupPhone", "hospitalName", "hospitalProvince", "hospitalCity", "cooperativeHospital", "birthDate",
+                "babyHospitalName", "babyHukouName", "gender", "hukouLocation", "gestationWeeks", "gestationDays", "birthWeight",
+                "currentWeight", "stillHospitalized", "stayEstimate", "hasTransfer", "regionOrHospital", "totalCost",
+                "paidCost", "debtAmount", "insurance", "otherHelp", "queueConsent", "publicityConsent", "notes"
+            ];
+            const rows = [headers, ...records.map((record) => keys.map((key) => record[key] || ""))];
+            const csv = "\ufeff" + rows.map((row) => row.map(escapeCsv).join(",")).join("\n");
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = `春苗早产热线登记_${new Date().toISOString().slice(0, 10)}.csv`;
+            link.click();
+            URL.revokeObjectURL(url);
+            showToast("CSV 已导出");
+        }
+
+        function resetCall() {
+            if (!confirm("确定开始新来电？当前草稿会被清空，已保存记录不受影响。")) return;
+            elements.guideForm.reset();
+            elements.callTime.value = formatDateTime(new Date());
+            completedSteps.clear();
+            currentStep = 0;
+            lastSavedAt = "";
+            localStorage.removeItem("chunmiaoGuideDraft");
+            renderStep();
+            updateFooter("已开始新来电");
+        }
+
+        function switchView(view) {
+            document.querySelectorAll(".segment").forEach((button) => {
+                button.classList.toggle("active", button.dataset.view === view);
+            });
+            elements.formView.classList.toggle("hidden", view !== "form");
+            elements.scopeView.classList.toggle("hidden", view !== "scope");
+        }
+
+        function updateFooter(message) {
+            const status = message || (lastSavedAt ? `已保存：${lastSavedAt}` : "未保存");
+            elements.footerInfo.textContent = `当前状态：${status}`;
+        }
+
+        function showToast(message, type = "success") {
+            elements.toast.textContent = message;
+            elements.toast.style.background = type === "error" ? "var(--red)" : "var(--green)";
+            elements.toast.classList.add("show");
+            window.clearTimeout(showToast.timer);
+            showToast.timer = window.setTimeout(() => {
+                elements.toast.classList.remove("show");
+            }, 1800);
+        }
+
+        function formatDateTime(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, "0");
+            const day = String(date.getDate()).padStart(2, "0");
+            const hour = String(date.getHours()).padStart(2, "0");
+            const minute = String(date.getMinutes()).padStart(2, "0");
+            return `${year}-${month}-${day} ${hour}:${minute}`;
+        }
+
+        function escapeCsv(value) {
+            return `"${String(value).replace(/"/g, '""')}"`;
+        }
+
+        init();
+    </script>
+</body>
+</html>
